@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine?</title>
+<style>
+body{margin:0;height:100vh;background:#ffd6e8;display:flex;justify-content:center;align-items:center;font-family:'Comic Sans MS',cursive;overflow:hidden}
+.container{text-align:center}
+h1{color:#ff4d88}
+#msg{font-size:18px;color:#ff4d88;margin:10px 0}
+button{padding:12px 25px;font-size:18px;border:none;border-radius:25px;cursor:pointer}
+#yes{background:#ff4d88;color:white;transition:transform .3s}
+#no{background:white;color:#ff4d88;position:absolute}
+.heart,.emoji{position:absolute;animation:float 6s infinite}
+@keyframes float{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-100vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Hey BABI 💖<br>Will you be my Valentine?</h1>
+<div id="msg"></div><br>
+<button id="yes">YES</button>
+<button id="no">NO</button>
+</div>
+
+<script>
+const msgs=["Please? 🥺","I made this just for you 💗","You know you want to 😏"];
+let i=0;
+setInterval(()=>{document.getElementById('msg').innerText=msgs[i++%msgs.length]},2000);
+
+const noBtn=document.getElementById('no');
+const yesBtn=document.getElementById('yes');
+let scale=1;
+
+function moveNo(){
+ scale+=0.1;
+ yesBtn.style.transform=`scale(${scale})`;
+ noBtn.style.left=Math.random()*(window.innerWidth-100)+'px';
+ noBtn.style.top=Math.random()*(window.innerHeight-50)+'px';
+}
+
+noBtn.onmouseover=moveNo;
+noBtn.onclick=moveNo;
+
+yesBtn.onclick=()=>{
+ for(let i=0;i<30;i++){
+  const e=document.createElement('div');
+  e.className='emoji';
+  e.innerHTML=['💗','😘','😺'][Math.floor(Math.random()*3)];
+  e.style.left=Math.random()*100+'vw';
+  e.style.bottom='0';
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),2000);
+ }
+ setTimeout(()=>location.href='yes.html',800);
+}
+
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='💗';
+ h.style.left=Math.random()*100+'vw';
+ h.style.bottom='0';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+</body>
+</html>

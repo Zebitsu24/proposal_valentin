@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAY!</title>
+<style>
+body{margin:0;background:#ffd6e8;display:flex;justify-content:center;align-items:center;height:100vh;font-family:'Comic Sans MS',cursive;text-align:center;overflow:hidden}
+h1{color:#ff4d88}
+img{width:220px;border-radius:20px;animation:pulse 2s infinite}
+.heart{position:absolute;animation:float 6s infinite}
+@keyframes float{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-100vh);opacity:0}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div>
+<h1>YAYYYYY 💕 Mr. Goooberman 😘<br>You are and always will be my Valentine!</h1>
+<img src="valentine.gif">
+</div>
+
+<script>
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='💗';
+ h.style.left=Math.random()*100+'vw';
+ h.style.bottom='0';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+</body>
+</html>
